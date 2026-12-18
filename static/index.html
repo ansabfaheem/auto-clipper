@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoClip V3 Pro — AI Video Clipper & Short-Form Factory</title>
+  <meta name="description" content="Local AI Clipper that turns long videos into viral 1080p Shorts, Reels, and TikToks with exact durations, AI face tracking, captions, batch ZIP export, and SEO copy.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'><path d='M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z'/></svg>">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4zM8 17H5v-6h3v6zm5 0h-3v-6h3v6zm5 0h-3v-6h3v6z"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>AutoClip V3 Pro</h1>
+      </div>
+      <span class="brand-badge">Local AI Creator Suite</span>
+    </div>
+
+    <div class="header-status">
+      <div class="status-pill">
+        <div class="pulse-dot"></div>
+        <span>Local GPU / CPU Engine Active</span>
+      </div>
+      <button class="btn-secondary" onclick="switchStep('5')">
+        🎬 Export Gallery (<span id="export-count-badge">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <!-- 6-Stage Stepper Navigation Bar -->
+    <nav class="stepper-bar">
+      <button class="step-tab active" data-step="1" id="tab-step-1">
+        <span class="step-number">1</span>
+        <span>1. Video Intake</span>
+      </button>
+      <button class="step-tab" data-step="2" id="tab-step-2">
+        <span class="step-number">2</span>
+        <span>2. Transcription</span>
+      </button>
+      <button class="step-tab" data-step="3" id="tab-step-3">
+        <span class="step-number">3</span>
+        <span>3. Clip Config</span>
+      </button>
+      <button class="step-tab" data-step="4" id="tab-step-4">
+        <span class="step-number">4</span>
+        <span>4. Highlights & Render</span>
+      </button>
+      <button class="step-tab" data-step="5" id="tab-step-5">
+        <span class="step-number">5</span>
+        <span>5. Download (ZIP)</span>
+      </button>
+      <button class="step-tab" data-step="6" id="tab-step-6">
+        <span class="step-number">6</span>
+        <span>6. SEO Captions</span>
+      </button>
+    </nav>
+
+    <!-- ================= STAGE 1: VIDEO INTAKE ================= -->
+    <section id="step-1" class="workflow-step">
+      <div class="intake-grid">
+        
+        <!-- YouTube Ingest Card -->
+        <div class="glass-panel intake-card">
+          <h2 class="section-title">
+            <svg width="22" height="22" fill="#ef4444" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            Paste YouTube Video URL
+          </h2>
+          <p class="section-desc">Fetch full-resolution 1080p source video directly from YouTube or podcasts.</p>
+
+          <div class="input-group">
+            <input type="text" id="yt-url-input" class="input-box" placeholder="https://www.youtube.com/watch?v=..." value="">
+            <button class="btn-primary" onclick="handleYoutubeIngest()">
+              Fetch Video ⚡
+            </button>
+          </div>
+          
+          <div style="margin-top: 14px; display: flex; gap: 10px; align-items: center;">
+            <span style="font-size: 13px; color: var(--text-muted);">Quick test:</span>
+            <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="loadSampleVideo()">
+              Load Demo Video 🎬
+            </button>
+          </div>
+        </div>
+
+        <!-- Local PC Upload Card -->
+        <div class="glass-panel intake-card">
+          <h2 class="section-title">
+            <svg width="22" height="22" fill="#6366f1" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+            Upload from Computer
+          </h2>
+          <p class="section-desc">Drag and drop or select high quality video files (MP4, MOV, MKV, WebM).</p>
+
+          <input type="file" id="file-input" accept="video/mp4,video/quicktime,video/x-matroska,video/webm" style="display: none;">
+          <div class="dropzone" id="dropzone">
+            <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+            <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 4px;">Choose a video or drag it here</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">Supports any file size (Local processing)</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Live Intake Status Notification -->
+      <div id="intake-status" style="margin-top: 18px; font-size: 14px; font-weight: 600;"></div>
+
+      <!-- Loaded Video Banner & Next Stage Button -->
+      <div id="loaded-video-info" class="glass-panel intake-card" style="margin-top: 24px; display: none;">
+        <div style="display: flex; gap: 20px; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 20px; margin-bottom: 20px;">
+          <img id="loaded-video-thumb" class="video-thumb" src="" alt="Thumbnail">
+          <div class="video-meta-details" style="flex: 1;">
+            <h3 id="loaded-video-title" style="font-size: 18px; font-weight: 800; margin-bottom: 8px;">Video Title</h3>
+            <div class="meta-badges">
+              <span class="meta-badge" id="loaded-video-duration">0:00</span>
+              <span class="meta-badge" id="loaded-video-res">1920x1080</span>
+              <span class="meta-badge" id="loaded-video-size">0 MB</span>
+              <span class="meta-badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399;">✓ Ready for Stage 2</span>
+            </div>
+          </div>
+          <button class="btn-primary" style="padding: 16px 32px; font-size: 16px; white-space: nowrap;" onclick="startStage2Transcription()">
+            Transcribe Video (Stage 2) 🎙️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STAGE 2: TRANSCRIPTION & ASSESSMENT ================= -->
+    <section id="step-2" class="workflow-step" style="display: none;">
+      <div class="glass-panel intake-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+          <div>
+            <h2 class="section-title">🎙️ Stage 2: Transcription Assessment & Review</h2>
+            <p class="section-desc">Access, evaluate, and assess the spoken words and viral hooks from your video before configuring clips.</p>
+          </div>
+          <button class="btn-primary" style="padding: 12px 24px; font-size: 14px;" onclick="acceptTranscriptionAndProceed()">
+            Accept & Proceed to Stage 3 (Clip Config) ➡️
+          </button>
+        </div>
+
+        <!-- Assessment Metrics Grid -->
+        <div class="assessment-stats-grid">
+          <div class="stat-pill-card">
+            <span class="stat-val" id="assess-word-count">0</span>
+            <span class="stat-lbl">Total Words</span>
+          </div>
+          <div class="stat-pill-card">
+            <span class="stat-val" id="assess-duration">0:00</span>
+            <span class="stat-lbl">Duration</span>
+          </div>
+          <div class="stat-pill-card">
+            <span class="stat-val" id="assess-wpm">0</span>
+            <span class="stat-lbl">Speech Rate (WPM)</span>
+          </div>
+          <div class="stat-pill-card">
+            <span class="stat-val" id="assess-language">English</span>
+            <span class="stat-lbl">Language</span>
+          </div>
+          <div class="stat-pill-card">
+            <span class="stat-val" id="assess-hooks-count">0</span>
+            <span class="stat-lbl">Viral Hooks Detected</span>
+          </div>
+        </div>
+
+        <!-- Top Keywords & Detected Topics -->
+        <div style="margin-bottom: 18px;">
+          <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #a5b4fc;">🏷️ Key Topics & SEO Keywords Detected:</h4>
+          <div class="keyword-chips-wrap" id="assess-keywords-list">
+            <span class="keyword-chip">Scanning transcript...</span>
+          </div>
+        </div>
+
+        <!-- Search Bar & Filter -->
+        <div style="display: flex; gap: 12px; margin-bottom: 14px;">
+          <input type="text" id="transcript-search-input" class="input-box" placeholder="🔍 Search words or phrases in transcription..." oninput="filterTranscriptSentences(this.value)">
+        </div>
+
+        <!-- Full Transcript Viewer -->
+        <div class="transcript-assessment-box" id="transcript-sentences-container">
+          <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+            <div class="pulse-dot" style="margin: 0 auto 12px auto; width: 18px; height: 18px;"></div>
+            Transcribing video with Whisper AI and analyzing semantic sentence boundaries...
+          </div>
+        </div>
+
+        <!-- Stage 2 Action Footer -->
+        <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+          <button class="btn-secondary" onclick="switchStep('1')">
+            ⬅️ Back to Stage 1 (Intake)
+          </button>
+          <button class="btn-primary" style="padding: 14px 30px; font-size: 15px;" onclick="acceptTranscriptionAndProceed()">
+            Accept & Proceed to Stage 3 (Clip Config) ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STAGE 3: CLIP CONFIGURATION ================= -->
+    <section id="step-3" class="workflow-step" style="display: none;">
+
+      <!-- MODE SWITCH -->
+      <div class="glass-panel" style="margin-bottom: 24px; padding: 20px;">
+        <h3 style="font-size: 15px; font-weight: 700; color: #a5b4fc; margin-bottom: 14px;">⚙️ Processing Mode</h3>
+        <div style="display: flex; gap: 12px;">
+          <button class="mode-switch-btn active" data-mode="podcast" onclick="setMode('podcast')">
+            🎙️ Podcast Mode<br>
+            <span>Interviews, talks, long-form speech</span>
+          </button>
+          <button class="mode-switch-btn" data-mode="gaming" onclick="setMode('gaming')">
+            🎮 Gaming Mode<br>
+            <span>GTA 6, gameplay clips, creator cams</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PODCAST MODE PANEL (existing Stage 3 controls — wrap them in this div) -->
+      <div id="podcast-mode-panel">
+        <div class="glass-panel intake-card">
+        <div style="margin-bottom: 24px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 16px;">
+          <h2 class="section-title">⚙️ Stage 3: Clip Configuration & Customization</h2>
+          <p class="section-desc">Select how many clips you want, set strict clip duration (e.g. 60s), choose captions & styles, face tracking, and branding text.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+          
+          <!-- Column 1: Clips Count, Strict Duration & Branding -->
+          <div>
+            
+            <!-- 1. Number of Clips -->
+            <div class="config-group">
+              <label style="font-size: 15px; font-weight: 800; display: block; margin-bottom: 6px;">
+                🎯 Number of Clips to Extract:
+              </label>
+              <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">Select how many viral moments to discover and batch render.</p>
+              
+              <div class="preset-pills-row" id="clip-count-presets">
+                <button class="preset-pill" data-count="3" onclick="setClipCount(3)">3 Clips</button>
+                <button class="preset-pill" data-count="5" onclick="setClipCount(5)">5 Clips</button>
+                <button class="preset-pill" data-count="8" onclick="setClipCount(8)">8 Clips</button>
+                <button class="preset-pill active" data-count="10" onclick="setClipCount(10)">10 Clips</button>
+                <button class="preset-pill" data-count="15" onclick="setClipCount(15)">15 Clips</button>
+                <button class="preset-pill" data-count="20" onclick="setClipCount(20)">20 Clips</button>
+                <button class="preset-pill" data-count="30" onclick="setClipCount(30)">30 Clips</button>
+                <button class="preset-pill" data-count="40" onclick="setClipCount(40)">40 Clips</button>
+                <button class="preset-pill" data-count="50" onclick="setClipCount(50)">50 Clips</button>
+                <button class="preset-pill" data-count="60" onclick="setClipCount(60)">60 Clips (Max)</button>
+              </div>
+
+              <div style="margin-top: 12px; display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 13px; color: var(--text-muted);">Or custom count:</span>
+                <input type="number" id="custom-clip-count" class="input-box" min="1" max="60" value="10" style="width: 100px; padding: 8px 12px;" onchange="onCustomClipCountChange(this.value)">
+                <span style="font-size: 13px; font-weight: 700; color: #a5b4fc;" id="clip-count-display">10 clips selected</span>
+              </div>
+            </div>
+
+            <!-- 2. Strict Clip Duration (e.g. 60 seconds) -->
+            <div class="config-group">
+              <label style="font-size: 15px; font-weight: 800; display: block; margin-bottom: 6px;">
+                ⏱️ Clip Duration (Strict Length):
+              </label>
+              <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">If 60 seconds is selected, all clips will strictly be generated with a 60-second duration.</p>
+              
+              <div class="preset-pills-row" id="clip-duration-presets">
+                <button class="preset-pill" onclick="setClipDuration(15)">15s (Shorts)</button>
+                <button class="preset-pill" onclick="setClipDuration(30)">30s (Reel)</button>
+                <button class="preset-pill" onclick="setClipDuration(45)">45s (Standard)</button>
+                <button class="preset-pill active" onclick="setClipDuration(60)">60s (Viral Short)</button>
+                <button class="preset-pill" onclick="setClipDuration(90)">90s (In-Depth)</button>
+              </div>
+
+              <div style="margin-top: 12px; display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 13px; color: var(--text-muted);">Or custom seconds:</span>
+                <input type="number" id="custom-clip-duration" class="input-box" min="5" max="300" value="60" style="width: 100px; padding: 8px 12px;" onchange="onCustomClipDurationChange(this.value)">
+                <span class="meta-badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-weight: 800;" id="strict-duration-badge">
+                  ⏱️ Strict: All clips = 60s
+                </span>
+              </div>
+            </div>
+
+            <!-- 3. Face and Human Tracking -->
+            <div class="config-group">
+              <div class="toggle-row" style="margin-bottom: 0;">
+                <div class="toggle-label">
+                  <h4>👤 AI Face & Human Speaker Tracking</h4>
+                  <p>Uses deep learning to automatically detect speaker faces and dynamically pan/center them for 9:16 vertical video.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-face-tracking" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 4. Branding / Watermark Text -->
+            <div class="config-group">
+              <label style="font-size: 14px; font-weight: 700; display: block; margin-bottom: 6px;">
+                🏷️ Branding Text / Watermark:
+              </label>
+              <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">Render your creator handle or brand name across all generated videos (centered horizontally).</p>
+              <input type="text" id="branding-text-input" class="input-box" placeholder="@yourbrand or Channel Name" style="width: 100%;">
+            </div>
+
+            <!-- 5. Viral Black Gradient Overlay -->
+            <div class="config-group" style="border-bottom: none;">
+              <div class="toggle-row" style="margin-bottom: 0;">
+                <div class="toggle-label">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <h4 style="margin: 0;">🎬 Black Gradient Bottom Overlay</h4>
+                    <span class="meta-badge" style="background: rgba(99, 102, 241, 0.2); color: #a5b4fc; font-size: 11px;">Viral Effect</span>
+                  </div>
+                  <p>Adds a smooth black-to-transparent fade at the bottom of the video, matching viral TikTok/Reels aesthetic and maximizing caption readability.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-bottom-gradient" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Column 2: Captions, Style Presets & Aspect Ratio -->
+          <div>
+            
+            <!-- 5. Captions ON/OFF Toggle -->
+            <div class="config-group">
+              <div class="toggle-row">
+                <div class="toggle-label">
+                  <h4>💬 Render Word-by-Word Captions</h4>
+                  <p>When ON, animated karaoke-style captions are rendered to all videos in this batch.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-captions" checked onchange="toggleCaptionVisibility(this.checked)">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <!-- Caption Style Templates -->
+              <div id="caption-style-selection-wrap">
+                <label style="font-size: 14px; font-weight: 700; display: block; margin: 14px 0 8px 0;">
+                  Choose Caption Style (Applied to All Clips):
+                </label>
+                <div id="stage3-style-cards-grid" class="style-cards-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); max-height: 280px; overflow-y: auto;">
+                  <!-- Populated from API -->
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. Aspect Ratio & Layout -->
+            <div class="config-group">
+              <label style="font-size: 14px; font-weight: 700; display: block; margin-bottom: 8px;">
+                📐 Aspect Ratio:
+              </label>
+              <div class="aspect-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 14px;">
+                <div class="aspect-card selected" data-aspect="9:16" onclick="selectAspect('9:16', this)">
+                  <h4>9:16</h4>
+                  <span>Shorts / TikTok / Reels</span>
+                </div>
+                <div class="aspect-card" data-aspect="1:1" onclick="selectAspect('1:1', this)">
+                  <h4>1:1</h4>
+                  <span>Square Feed</span>
+                </div>
+                <div class="aspect-card" data-aspect="16:9" onclick="selectAspect('16:9', this)">
+                  <h4>16:9</h4>
+                  <span>Landscape</span>
+                </div>
+              </div>
+
+              <div style="margin-top: 12px;">
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 4px;">Composition Layout:</label>
+                <select id="stage3-layout-select" class="select-box" style="width: 100%;" onchange="onLayoutChange(this.value)">
+                  <option value="fullscreen" selected>Fullscreen Vertical (AI Speaker Face Tracking)</option>
+                  <option value="split_broll">Split-Screen (Top Speaker + Bottom Gameplay B-Roll)</option>
+                </select>
+              </div>
+
+              <!-- B-Roll Picker if split_broll is active -->
+              <div id="stage3-broll-wrap" style="display: none; margin-top: 12px; background: rgba(0,0,0,0.3); padding: 12px; border-radius: var(--radius-sm);">
+                <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px;">Gameplay B-Roll Footage:</label>
+                <select id="stage3-broll-select" class="select-box" style="width: 100%;">
+                  <!-- Populated from API -->
+                </select>
+              </div>
+            </div>
+
+            <!-- 7. Audio Optimization -->
+            <div class="config-group" style="border-bottom: none;">
+              <div class="toggle-row" style="margin-bottom: 0;">
+                <div class="toggle-label">
+                  <h4>✂️ Automatic Silence Trimming</h4>
+                  <p>Cuts speech pauses and silent gaps longer than 0.5s</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-stage3-silence">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Stage 3 Action Footer -->
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+          <button class="btn-secondary" onclick="switchStep('2')">
+            ⬅️ Back to Stage 2 (Transcription)
+          </button>
+          <button class="btn-primary" style="padding: 16px 36px; font-size: 16px; background: linear-gradient(135deg, #10b981, #059669);" onclick="startStage4HighlightAndRender()">
+            ⚡ Start Stage 4: AI Highlights & Complete Render 🚀
+          </button>
+        </div>
+
+      </div>
+    </div> <!-- /podcast-mode-panel -->
+
+    <!-- GAMING MODE PANEL (new) -->
+    <div id="gaming-mode-panel" style="display: none;">
+
+      <!-- Sub-mode selector -->
+      <div class="glass-panel" style="margin-bottom: 20px; padding: 20px;">
+        <h3 style="font-size: 15px; font-weight: 700; color: #a5b4fc; margin-bottom: 14px;">📂 Video Type</h3>
+        <div style="display: flex; gap: 12px;">
+          <button class="gaming-submode-btn active" data-submode="long_form" onclick="setGamingSubMode('long_form')">
+            📹 Long Form<br>
+            <span>10+ minute gaming videos — extracts multiple best clips</span>
+          </button>
+          <button class="gaming-submode-btn" data-submode="short_clip" onclick="setGamingSubMode('short_clip')">
+            ⚡ Short Clip<br>
+            <span>Under 10 mins — produces one polished 60s highlight</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Gaming Layout selector -->
+      <div class="glass-panel" style="margin-bottom: 20px; padding: 20px;">
+        <h3 style="font-size: 15px; font-weight: 700; color: #a5b4fc; margin-bottom: 14px;">🖥️ Video Layout</h3>
+        <div style="display: flex; gap: 12px;">
+          <button class="gaming-layout-btn active" data-layout="gaming_gameplay_only" onclick="setGamingLayout('gaming_gameplay_only')">
+            🕹️ Gameplay Only<br>
+            <span>Full 9:16 vertical — gameplay cropped and centered</span>
+          </button>
+          <button class="gaming-layout-btn" data-layout="gaming_gameplay_cam" onclick="setGamingLayout('gaming_gameplay_cam')">
+            📸 Gameplay + Cam<br>
+            <span>Top 70% gameplay · Bottom 30% creator facecam</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Short Clip Locked Notice -->
+      <div class="glass-panel" id="gaming-shortclip-notice" style="display: none; margin-bottom: 20px; padding: 18px; border: 1px solid rgba(99,102,241,0.5); background: rgba(99,102,241,0.12);">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 24px;">⚡</span>
+          <div>
+            <h4 style="font-size: 14px; font-weight: 800; color: #ffffff;">Short Clip Mode Activated</h4>
+            <p style="font-size: 12px; color: #a5b4fc; margin-top: 2px;">Produces <strong>1 single 60-second highlight (locked)</strong> focused on peak gameplay action.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clip count — only shown in long_form sub-mode -->
+      <div class="glass-panel" id="gaming-count-selector" style="margin-bottom: 20px; padding: 20px;">
+        <h3 style="font-size: 15px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px;">🎬 Number of Clips</h3>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="preset-pill" onclick="setClipCount(3)">3</button>
+          <button class="preset-pill active" onclick="setClipCount(5)">5</button>
+          <button class="preset-pill" onclick="setClipCount(10)">10</button>
+        </div>
+        <p id="gaming-count-display" style="font-size: 12px; color: #a5b4fc; margin-top: 8px;">5 clips selected</p>
+      </div>
+
+      <!-- Clip duration — only shown in long_form sub-mode -->
+      <div class="glass-panel" id="gaming-duration-selector" style="margin-bottom: 20px; padding: 20px;">
+        <h3 style="font-size: 15px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px;">⏱️ Clip Duration</h3>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="preset-pill" onclick="setClipDuration(30)">30s</button>
+          <button class="preset-pill" onclick="setClipDuration(45)">45s</button>
+          <button class="preset-pill active" onclick="setClipDuration(60)">60s</button>
+        </div>
+        <p id="gaming-duration-display" style="font-size: 12px; color: #a5b4fc; margin-top: 8px;">60s</p>
+      </div>
+
+      <!-- Subtitle style — reuse existing caption style grid -->
+      <div class="glass-panel" style="margin-bottom: 20px; padding: 20px;">
+        <h3 style="font-size: 15px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px;">💬 Caption Style</h3>
+        <div id="gaming-style-cards-grid" class="style-cards-grid"></div>
+        <p style="font-size: 11px; color: #64748b; margin-top: 8px;">Default: MrBeast style — recommended for gaming content</p>
+      </div>
+
+      <!-- Watermark -->
+      <div class="glass-panel" style="padding: 20px;">
+        <h3 style="font-size: 15px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px;">🏷️ Watermark / Channel Tag</h3>
+        <input type="text" id="gaming-branding-text" placeholder="e.g. @YourChannel · GTA 6"
+          style="width: 100%; padding: 10px 14px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 13px;">
+      </div>
+
+      <!-- Stage 3 Action Footer for Gaming -->
+      <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn-secondary" onclick="switchStep('2')">
+          ⬅️ Back to Stage 2 (Transcription)
+        </button>
+        <button class="btn-primary" style="padding: 16px 36px; font-size: 16px; background: linear-gradient(135deg, #10b981, #059669);" onclick="startStage4HighlightAndRender()">
+          ⚡ Start Stage 4: AI Highlights & Complete Render 🚀
+        </button>
+      </div>
+
+    </div>
+    </section>
+
+    <!-- ================= STAGE 4: AI HIGHLIGHTS & COMPLETE RENDER ================= -->
+    <section id="step-4" class="workflow-step" style="display: none;">
+      <div class="glass-panel intake-card">
+        <div style="margin-bottom: 24px;">
+          <h2 class="section-title">⚡ Stage 4: AI Highlight Discovery & Complete Render</h2>
+          <p class="section-desc">Analyzing transcription for the most engaging viral hooks, snapping clips to your strict duration, and rendering with face tracking & captions.</p>
+        </div>
+
+        <!-- Live Progress Dashboard Card -->
+        <div class="render-progress-card" style="display: block; margin-bottom: 28px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div>
+              <h3 id="stage4-progress-title" style="font-size: 17px; font-weight: 800; color: #ffffff;">Discovering Highlights & Rendering Clips...</h3>
+              <p id="stage4-progress-status" style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Analyzing transcript sentence hooks...</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span id="stage4-progress-pct" style="font-size: 20px; font-weight: 800; color: #10b981; font-family: 'Outfit', sans-serif;">0%</span>
+              <div class="pulse-dot"></div>
+            </div>
+          </div>
+
+          <div class="progress-track" style="height: 12px; margin-bottom: 12px;">
+            <div id="stage4-progress-bar" class="progress-fill" style="width: 5%;"></div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted);">
+            <span id="stage4-clips-counter">Clips Rendered: 0 / 10</span>
+            <span id="stage4-current-action">Initializing FFmpeg encoder...</span>
+          </div>
+        </div>
+
+        <!-- Discovered Highlights Preview Grid -->
+        <div style="margin-bottom: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h3 style="font-size: 16px; font-weight: 800;">
+              🤖 Discovered Highlights & Strict Durations (<span id="stage4-discovered-count">0</span> clips)
+            </h3>
+            <span class="meta-badge" id="stage4-duration-callout" style="background: rgba(99, 102, 241, 0.2); color: #c7d2fe; font-weight: 700;">
+              All clips set to: 60.0s
+            </span>
+          </div>
+
+          <div id="stage4-clips-preview-grid" class="clips-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+            <!-- Populated with discovered clips -->
+          </div>
+        </div>
+
+        <!-- Completion Next Step Banner -->
+        <div id="stage4-completion-banner" style="display: none; background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2)); border: 1px solid rgba(16, 185, 129, 0.5); padding: 20px; border-radius: var(--radius-md); text-align: center; margin-top: 20px;">
+          <h3 style="font-size: 18px; font-weight: 800; color: #34d399; margin-bottom: 6px;">🎉 Complete Render Finished!</h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">All clips have been rendered with your strict duration, face tracking, and captions.</p>
+          <button class="btn-primary" style="padding: 14px 32px; font-size: 16px; background: linear-gradient(135deg, #10b981, #059669);" onclick="switchStep('5')">
+            Proceed to Stage 5: Download & Batch ZIP 📦
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= STAGE 5: DOWNLOAD & BATCH ZIP ================= -->
+    <section id="step-5" class="workflow-step" style="display: none;">
+      <div class="glass-panel intake-card">
+        
+        <!-- Top Title & Navigation -->
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+          <div>
+            <h2 class="section-title">📦 Stage 5: Download Videos & Combined ZIP</h2>
+            <p class="section-desc">Fully rendered clips with your configured duration and captions ready to download individually or combined as a single ZIP package.</p>
+          </div>
+          <button class="btn-primary" style="padding: 12px 24px; font-size: 14px; background: linear-gradient(135deg, #6366f1, #a855f7);" onclick="switchStep('6')">
+            Stage 6: Get SEO Captions & 5 Hashtags 🏷️ ➡️
+          </button>
+        </div>
+
+        <!-- Combined ZIP Download Banner -->
+        <div class="zip-banner">
+          <div>
+            <h3 style="font-size: 18px; font-weight: 800; color: #ffffff; margin-bottom: 4px;">
+              📦 One-Click Batch Download: All Clips in ZIP
+            </h3>
+            <p style="font-size: 13px; color: var(--text-muted);">
+              Downloads all <span id="zip-clips-count">0</span> rendered videos packaged inside a single .zip file.
+            </p>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="zip-banner-btn" onclick="downloadBatchZip()">
+              📦 Download All (<span id="btn-zip-count">0</span>) as ZIP
+            </button>
+            <button class="btn-secondary" style="padding: 12px 20px; font-size: 13px;" onclick="downloadSelectedClipsZip()">
+              📦 Download Selected as ZIP (<span id="selected-zip-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Multi-select Bar -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <button class="btn-secondary" style="padding: 6px 14px; font-size: 12px;" onclick="toggleSelectAllExports(true)">
+              ☑️ Select All
+            </button>
+            <button class="btn-secondary" style="padding: 6px 14px; font-size: 12px;" onclick="toggleSelectAllExports(false)">
+              ◻️ Deselect All
+            </button>
+            <button class="btn-secondary" style="padding: 6px 14px; font-size: 12px; color: #f87171; border-color: rgba(239, 68, 68, 0.4);" onclick="clearAllExports()">
+              🗑️ Clear Gallery
+            </button>
+          </div>
+          <span style="font-size: 13px; color: var(--text-muted);">
+            Rendered Shorts Gallery (<span id="gallery-count">0</span>)
+          </span>
+        </div>
+
+        <!-- Gallery Grid of Rendered Clips -->
+        <div id="stage5-exports-grid" class="export-cards-grid">
+          <!-- Populated from rendered clips -->
+        </div>
+
+        <!-- Stage 5 Action Footer -->
+        <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+          <button class="btn-secondary" onclick="switchStep('4')">
+            ⬅️ Back to Stage 4 (Render Dashboard)
+          </button>
+          <button class="btn-primary" style="padding: 14px 30px; font-size: 15px; background: linear-gradient(135deg, #6366f1, #a855f7);" onclick="switchStep('6')">
+            Proceed to Stage 6: Ready-to-Copy SEO Captions 🏷️ ➡️
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= STAGE 6: SEO CAPTIONS & 5 HASHTAGS ================= -->
+    <section id="step-6" class="workflow-step" style="display: none;">
+      <div class="glass-panel intake-card">
+        
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">
+          <div>
+            <h2 class="section-title">🏷️ Stage 6: Ready-to-Copy Captions & 5 SEO Hashtags</h2>
+            <p class="section-desc">Each video's caption is uniquely ideated from the spoken transcription of that specific clip. Ready to copy-paste for YouTube Shorts, Instagram Reels, and TikTok.</p>
+          </div>
+          <div style="display: flex; gap: 12px;">
+            <button class="btn-primary" style="padding: 12px 22px; font-size: 14px; background: linear-gradient(135deg, #10b981, #059669);" onclick="copyAllCaptionsToClipboard()">
+              📋 Copy All Captions & Hashtags
+            </button>
+            <button class="btn-secondary" style="padding: 12px 18px; font-size: 14px;" onclick="exportCaptionsAsTxt()">
+              💾 Export TXT File
+            </button>
+          </div>
+        </div>
+
+        <!-- SEO Captions List Ordered by Clip Number -->
+        <div id="stage6-seo-cards-container" class="seo-cards-grid">
+          <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+            No rendered clips yet. Complete Stage 4 rendering first!
+          </div>
+        </div>
+
+        <!-- Stage 6 Action Footer -->
+        <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+          <button class="btn-secondary" onclick="switchStep('5')">
+            ⬅️ Back to Stage 5 (Download & ZIP)
+          </button>
+          <button class="btn-primary" style="padding: 12px 24px; font-size: 14px;" onclick="switchStep('1')">
+            🎬 Process Another Video (Stage 1)
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
